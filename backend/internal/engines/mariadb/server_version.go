@@ -73,7 +73,8 @@ func mapServerVersion(major, minor string) (Version, error) {
 
 func mapServer10xVersion(minor string) Version {
 	switch minor {
-	case "1":
+	// 10.0 lacks generation_expression too, so it shares the 10.1 line and its legacy client.
+	case "0", "1":
 		return Version101
 	case "2":
 		return Version102
