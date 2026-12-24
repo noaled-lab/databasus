@@ -29,8 +29,8 @@ const (
 type ClientVersion string
 
 const (
-	// ClientLegacy serves the 5.5 and 10.1 servers, which lack the generation_expression column of
-	// information_schema.columns that newer clients query.
+	// ClientLegacy serves the 5.5, 10.0 and 10.1 servers, which lack the
+	// generation_expression column of information_schema.columns that newer clients query.
 	ClientLegacy ClientVersion = "10.6"
 	// ClientModern serves the servers from 10.2 up to the 12 line.
 	ClientModern ClientVersion = "12.3"
