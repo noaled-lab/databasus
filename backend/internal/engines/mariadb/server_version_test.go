@@ -18,7 +18,8 @@ func TestParseServerVersion(t *testing.T) {
 			expectedVersion Version
 		}{
 			{"5.5.68-MariaDB", Version55},
-			{"10.0.38-MariaDB", Version101},
+			// 10.0 is served as the 5.5 line: the legacy client and no wsrep_on.
+			{"10.0.38-MariaDB-1~xenial", Version55},
 			{"10.1.48-MariaDB", Version101},
 			{"10.11.14-MariaDB", Version1011},
 			{"12.0.2-MariaDB", Version120},
