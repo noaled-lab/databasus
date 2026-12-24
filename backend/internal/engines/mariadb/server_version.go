@@ -73,8 +73,13 @@ func mapServerVersion(major, minor string) (Version, error) {
 
 func mapServer10xVersion(minor string) Version {
 	switch minor {
-	// 10.0 lacks generation_expression too, so it shares the 10.1 line and its legacy client.
-	case "0", "1":
+	// 10.0 behaves like 5.5 for everything that depends on the line: it lacks the
+	// generation_expression column (so it needs the legacy client) and the wsrep_on variable (so the
+	// restore must not turn Galera off), and it has no default roles, so a new session never has an
+	// active role to read.
+	case "0":
+		return Version55
+	case "1":
 		return Version101
 	case "2":
 		return Version102
